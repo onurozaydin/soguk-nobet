@@ -138,7 +138,7 @@ incident was 0.9381 cooling failure, 0.9659 door-left-open, 0.9600 dropout, 0.94
 and only **0.2970 sensor drift**. That weak drift slice is a material limitation, not hidden by the
 aggregate score. Confusion matrix and exact unrounded values are in the evaluation report.
 
-All **13 tests passed** with **92.93% core-module coverage**; Ruff and strict MyPy also passed.
+All **13 tests passed** with **91.92% core-module coverage**; Ruff and strict MyPy also passed.
 
 ## Repository layout
 

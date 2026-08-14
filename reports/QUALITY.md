@@ -13,7 +13,7 @@ Fixed seed: `20260814`
 | Format | `ruff format --check .` | Passed |
 | Static typing | `mypy src` with strict mode | Passed; 9 source files |
 | Automated tests | `pytest --cov=soguknobet --cov-fail-under=80` | 13 passed |
-| Core coverage | coverage.py | 92.93% |
+| Core coverage | coverage.py | 91.92% |
 | Runtime lock | clean virtual environment install + `pip check` | Passed; no broken requirements |
 | Runtime imports | FastAPI, NumPy, pandas, Pydantic, sklearn, Uvicorn, PyYAML | Passed |
 | CLI inference | bundled 600-row sample | Passed; 3 shipments scored |
@@ -32,4 +32,3 @@ Fixed seed: `20260814`
 Exact values and confusion matrices are in `reports/evaluation.json`. Docker could not be built in
 this validation environment because a Docker daemon/CLI was not available; the Dockerfile and
 Compose hardening are included and CI validates the Python application independently.
-
