@@ -13,7 +13,7 @@ authors = [{name = "Onur Ozaydin"}]
 dependencies = [
   "fastapi==0.116.1",
   "joblib==1.5.3",
-  "numpy==2.3.5",
+  "numpy==2.4.6",
   "pandas==2.2.3",
   "pydantic==2.13.4",
   "PyYAML==6.0.3",
