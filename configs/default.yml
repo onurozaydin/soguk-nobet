@@ -1,0 +1,33 @@
+seed: 20260814
+data:
+  shipments: 180
+  readings_per_shipment: 240
+  interval_minutes: 1
+  incident_rate: 0.55
+model:
+  n_estimators: 300
+  min_samples_leaf: 3
+  max_depth: 14
+  validation_fraction: 0.15
+  test_fraction: 0.15
+  min_recall: 0.80
+policy:
+  consecutive_breach_minutes: 3
+  high_risk_threshold: 0.75
+  watch_threshold: 0.45
+  max_missing_fraction: 0.35
+  drift_psi_threshold: 0.20
+profiles:
+  chilled_food:
+    target_c: 4.0
+    min_c: 2.0
+    max_c: 8.0
+  frozen_food:
+    target_c: -20.0
+    min_c: -24.0
+    max_c: -18.0
+  medicine_demo:
+    target_c: 5.0
+    min_c: 2.0
+    max_c: 8.0
+

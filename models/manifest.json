@@ -1,0 +1,24 @@
+{
+  "model_file": "model.joblib",
+  "sha256": "9f1d2949d8d1f58709914a5b033104211e8c5bbda7e63106b2d1c1fdd0e0deb7",
+  "feature_columns": [
+    "temperature_c",
+    "humidity_pct",
+    "battery_pct",
+    "door_open",
+    "temp_delta",
+    "temp_distance_target",
+    "temp_roll_mean_5",
+    "temp_roll_std_5",
+    "temp_roll_mean_15",
+    "temp_roll_std_15",
+    "temp_slope_5",
+    "humidity_delta",
+    "door_open_count_10",
+    "temp_missing_10",
+    "flatline_length"
+  ],
+  "threshold": 0.53,
+  "seed": 20260814,
+  "synthetic_data": true
+}

@@ -1,0 +1,9 @@
+{
+  "readings": [
+    {"shipment_id":"DEMO-001","timestamp":"2026-01-05T08:00:00Z","product_profile":"chilled_food","temperature_c":4.1,"humidity_pct":54.8,"door_open":false,"battery_pct":96.0},
+    {"shipment_id":"DEMO-001","timestamp":"2026-01-05T08:01:00Z","product_profile":"chilled_food","temperature_c":4.2,"humidity_pct":55.0,"door_open":false,"battery_pct":96.0},
+    {"shipment_id":"DEMO-001","timestamp":"2026-01-05T08:02:00Z","product_profile":"chilled_food","temperature_c":4.6,"humidity_pct":55.4,"door_open":true,"battery_pct":95.9},
+    {"shipment_id":"DEMO-001","timestamp":"2026-01-05T08:03:00Z","product_profile":"chilled_food","temperature_c":5.1,"humidity_pct":56.0,"door_open":true,"battery_pct":95.9},
+    {"shipment_id":"DEMO-001","timestamp":"2026-01-05T08:04:00Z","product_profile":"chilled_food","temperature_c":5.8,"humidity_pct":56.8,"door_open":true,"battery_pct":95.8}
+  ]
+}

@@ -1,0 +1,63 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "soguknobet"
+version = "1.0.0"
+description = "Explainable cold-chain incident triage and sensor reliability AI"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+license = {text = "MIT"}
+authors = [{name = "Onur Ozaydin"}]
+dependencies = [
+  "fastapi==0.116.1",
+  "joblib==1.5.3",
+  "numpy==2.3.5",
+  "pandas==2.2.3",
+  "pydantic==2.13.4",
+  "PyYAML==6.0.3",
+  "scikit-learn==1.8.0",
+  "uvicorn==0.35.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx==0.28.1",
+  "mypy==1.17.1",
+  "pandas-stubs==2.2.3.250527",
+  "pytest==8.4.2",
+  "pytest-cov==6.2.1",
+  "ruff==0.12.12",
+  "types-PyYAML==6.0.12.20250822",
+]
+
+[project.scripts]
+soguknobet = "soguknobet.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/soguknobet"]
+
+[tool.pytest.ini_options]
+addopts = "-q --disable-warnings --maxfail=1"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+omit = ["src/soguknobet/cli.py"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+packages = ["soguknobet"]
+
+[[tool.mypy.overrides]]
+module = ["joblib", "sklearn.*"]
+ignore_missing_imports = true
