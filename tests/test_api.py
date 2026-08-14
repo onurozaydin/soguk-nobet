@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Generator
 from datetime import UTC, datetime, timedelta
 
+import pytest
 from fastapi.testclient import TestClient
 
 from soguknobet.api import app, get_service
@@ -12,21 +14,25 @@ class FakeService:
         return {"shipments_scored": 1, "records_received": len(records), "decisions": []}
 
 
-def test_health() -> None:
-    client = TestClient(app)
+@pytest.fixture
+def client() -> Generator[TestClient, None, None]:
+    app.dependency_overrides[get_service] = lambda: FakeService()
+    yield TestClient(app)
+    app.dependency_overrides.clear()
+
+
+def test_health(client: TestClient) -> None:
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
 
 
-def test_triage_rejects_short_history() -> None:
-    client = TestClient(app)
+def test_triage_rejects_short_history(client: TestClient) -> None:
     response = client.post("/v1/triage", json={"readings": []})
     assert response.status_code == 422
 
 
-def test_triage_with_dependency_override() -> None:
-    app.dependency_overrides[get_service] = lambda: FakeService()
+def test_triage_with_dependency_override(client: TestClient) -> None:
     start = datetime(2026, 1, 1, tzinfo=UTC)
     readings = [
         {
@@ -40,7 +46,6 @@ def test_triage_with_dependency_override() -> None:
         }
         for i in range(3)
     ]
-    response = TestClient(app).post("/v1/triage", json={"readings": readings})
-    app.dependency_overrides.clear()
+    response = client.post("/v1/triage", json={"readings": readings})
     assert response.status_code == 200
     assert response.json()["records_received"] == 3
